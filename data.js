@@ -1,52 +1,6 @@
 'use strict';
 const BRAND = '𝐸𝑁𝐺.. 𝐷𝐴𝑊𝐴𝐻';
 const PLATFORM = 'مهندس ولكن';
-const SUBJECTS = [
- ['programming','Structured Programming','البرمجة الهيكلية','code'],
- ['drawing','Engineering Drawing','الرسم الهندسي','ruler'],
- ['mathematics','Mathematics','الرياضيات','math'],
- ['mechanics','Mechanics','الميكانيكا','gear'],
- ['arabic-skills','Arabic Language Skills','المهارات اللغوية العربية','book'],
- ['arabic-literary','Arabic Literary','التذوق الأدبي','book'],
- ['english-a1','English (A1)','الإنجليزية (A1)','book'],
- ['english-a2','English (A2)','الإنجليزية (A2)','book'],
- ['english-b1','English (B1)','الإنجليزية (B1)','book'],
- ['english-b2','English (B2)','الإنجليزية (B2)','book']
-].map(([id,en,ar,icon])=>({id,en,ar,icon,folder:en}));
-const PDFS = {
- 'arabic-skills':[
-  [1,'lecture 1 Arabic skils 2026-2027.pdf'],
-  [2,'lecture 2 Arabic Skills 2025 2026.pdf'],
-  [3,'lecture 3.pdf'],
-  [5,'lecture 5 Arabic Skills 2026.pdf'],
-  [6,'lecture 6 Arabic Skills 2026.pdf'],
-  [7,'lecture   7 arabic  skills 2026-2027.pdf'],
-  [8,'lecture   8 arabic  skills 2026-2027.pdf'],
-  [9,'lecture   9 arabic  skills 2026-2027.pdf'],
-  [null,'أسئلة مساعدة للمراجعة.pdf']
- ],
- 'arabic-literary':[
-  [1,'المحاضرة الأولى التذوق  الأدبي.pdf'],
-  [2,'التذوق الأدبي المحاضرة الثانية.pdf'],
-  [3,'التذوق_الأدبي_المحاضرة_الثالثة_2026_2027.pdf'],
-  [4,'التذوق_الادبى_المحاضره_الرابعه_2026.pdf'],
-  [5,'التذوق_الأدبي_المحاضرة_الخامسة_القصة_القصيرة.pdf'],
-  [6,'التذوق الادبى المحاضره السادسه.pdf'],
-  [7,'التذوق الادبى المحاضرهالسابعه.pdf'],
-  [8,'التذوق_الادبى_المحاضره_الثامنه_2026.pdf'],
-  [null,'الموضوع_الرابع_مهارة_التحدث_للجمهور4.pdf'],
-  [null,'تدريبات وأسئلة التذوق الأدبي 2026.pdf'],
-  [null,'مراجعة.pdf']
- ]
-};
-const PLANS = [
- {id:'free',ar:'مجاني',en:'Free',price:0},
- {id:'standard',ar:'أساسية',en:'Standard',price:100},
- {id:'plus',ar:'بلس',en:'Plus',price:500}
-];
-const METHODS = [
- ['wallet','فودافون كاش','Vodafone Cash','phone'],['transfer','إنستا باي','InstaPay','transfer'],['card','بطاقة','Card','card']
-];
 const ICON = {
  book:'<path d="M12 6a6 6 0 0 0-5-2H3v15h4a6 6 0 0 1 5 2 6 6 0 0 1 5-2h4V4h-4a6 6 0 0 0-5 2v15"/>',
  calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M7 14h3m4 0h3M7 17h3"/>',
@@ -65,7 +19,16 @@ const ICON = {
  card:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/>',
  exit:'<path d="M10 4H4v16h6m4-13 5 5-5 5m-5-5h10"/>',
  upload:'<path d="M12 17V4M7 9l5-5 5 5M4 17v4h16v-4"/>',
- send:'<path d="m3 4 18 8-18 8 4-8-4-8zm4 8h14"/>'
+ send:'<path d="m3 4 18 8-18 8 4-8-4-8zm4 8h14"/>',
+ star:'<path d="m12 3 2.7 5.7 6.3.9-4.6 4.4 1.1 6.2-5.5-3-5.5 3 1.1-6.2L3 9.6l6.3-.9z"/>',
+ check:'<path d="m4 12 5 5L20 6"/>',
+ lock:'<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+ bell:'<path d="M18 15V9a6 6 0 1 0-12 0v6l-2 3h16zM10 21h4"/>',
+ search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+ close:'<path d="M5 5l14 14M19 5 5 19"/>',
+ download:'<path d="M12 4v12m-5-5 5 5 5-5M4 20h16"/>',
+ play:'<path d="M7 4l13 8-13 8z"/>',
+ chevron:'<path d="m9 6 6 6-6 6"/>'
 };
 const WELCOME = ['أهلاً أهلاً بيك في منصة مهندس ولكن.. هنا هتعرف كل حاجة انت عايز تعرفها عن المواد بتاعتك وجدولك ومزاكرتك، ولو عايز تسأل عن حاجة، موجود انت تطلب وتتمنى واحنا علينا تلبيت طلبك. ولو وجهتك اى مشكله او حاجة نزودها فى المنصه متترددش فى انك تبعتلنا على الواتس على 01025956890 … منتا دافع بقااا 🙄🙂', 'Welcome to مهندس ولكن! Here you’ll find your subjects, schedules and study materials. If you have a question, ask us. If you run into a problem or want something added to the platform, message us on WhatsApp at 01025956890 … you paid after all 🙄🙂'];
 const FACTS = [
