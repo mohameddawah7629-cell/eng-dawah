@@ -1,6 +1,6 @@
 /* Service worker: بيخلي المنصة تفتح بسرعة وتشتغل كتطبيق على الموبايل.
    بيخدم ملفات الموقع بس. طلبات Supabase بتروح للنت على طول. */
-const CACHE = 'dawah-v2';
+const CACHE = 'dawah-v3';
 const SHELL = [
   './', './index.html', './styles.css', './app.js', './data.js', './config.js',
   './vendor/supabase.js', './manifest.webmanifest',

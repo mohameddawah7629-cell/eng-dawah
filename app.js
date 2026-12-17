@@ -379,19 +379,9 @@ async function openViewer(id) {
   closeViewer();
   viewerId = id;
   const st = progress.get(id);
-  // بعض المتصفحات بتمنع عرض PDF جوه iframe من دومين تاني، فبنجيبه blob ونعرضه من نفس الأصل
-  let frameUrl = data.signedUrl;
-  try {
-    const res = await fetch(data.signedUrl);
-    if (res.ok) {
-      const buf = await res.arrayBuffer();
-      frameUrl = URL.createObjectURL(new Blob([buf], { type: 'application/pdf' }));
-      viewerBlobUrl = frameUrl;
-    }
-  } catch (e) {}
-  document.body.insertAdjacentHTML('beforeend', `<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="${safe(row.title)}"><div class="viewer-bar"><div class="vtitle"><bdi>${safe(row.title)}</bdi><small>${safe(subjectName(subjectOf(row.subject_id)))}</small></div><button class="btn secondary" type="button" data-done="${safe(id)}" aria-pressed="${st === 'done'}">${icon('check')}${t('خلصتها', 'Mark done')}</button><a class="btn secondary" href="${safe(data.signedUrl)}" target="_blank" rel="noopener noreferrer">${icon('external')}${t('تاب جديد', 'New tab')}</a><button class="icon-btn" type="button" data-close-viewer="1" id="viewer-close" aria-label="${t('إغلاق', 'Close')}">${icon('close')}</button></div><iframe src="${safe(frameUrl)}#toolbar=0&view=FitH" title="${safe(row.title)}"></iframe></div>`);
-  document.body.style.overflow = 'hidden';
-  document.querySelector('#viewer-close')?.focus();
+  // كروم بيمنع عرض PDF جوه الصفحة من دومين تاني، فبنفتحه في تاب جديد على طول
+  const opened = window.open(data.signedUrl, '_blank', 'noopener');
+  if (!opened) { location.href = data.signedUrl; return; }
   if (st !== 'done') setProgress(id, 'seen');
 }
 
